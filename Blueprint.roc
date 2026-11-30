@@ -1,5 +1,4 @@
-app [config] { pf: platform "https://github.com/lukewilliamboswell/roc-blueprint/releases/download/0.14.0/Erv2CTy8LJML6JuhvQ3WcmFpXSA6FnGPcfDTi1iFX9B8.tar.zst" }
-
+app [config] { pf: platform "https://github.com/lukewilliamboswell/roc-blueprint/releases/download/0.14.1/G2veMusZmn6j9C9kWKES8ezNGRKUWBxRzoJgUyjeJMya.tar.zst" }
 import pf.Config
 import pf.Recipes
 import pf.System
