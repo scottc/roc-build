@@ -29,12 +29,12 @@ if [ -z "$ZIG_GLUE" ]; then
   # nightly-YYYY-MM-DD-<hash>
   COMMIT="$(printf '%s\n' "$VERSION_LINE" | sed -n 's/.*nightly-[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}-\([0-9a-f]\{7,40\}\).*/\1/p')"
 
-  # 0.1.0_RC1 (and future RCs) — hard-map known tags → full commit
+  # 0.1.0 (and future RCs) — hard-map known tags → full commit
   if [ -z "$COMMIT" ]; then
     case "$VERSION_LINE" in
-      *"0.1.0_RC1"*)
-        # https://github.com/roc-lang/roc/releases/tag/0.1.0_RC1
-        COMMIT="15177e91f62cafddf5336c455e00e9f05427ac16"
+      *"0.1.0"*)
+        # https://github.com/roc-lang/roc/releases/tag/0.1.0
+        COMMIT="ee835686f9eae076bee7422c26e7cf8deb20aa0e"
         ;;
       # add more RC tags here as they appear
     esac
