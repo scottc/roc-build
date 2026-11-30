@@ -4,22 +4,22 @@ import pf.Config
 import pf.Recipes
 import pf.System
 
-# Roc 0.1.0_RC1 (15177e91f62cafddf5336c455e00e9f05427ac16)
-# https://github.com/roc-lang/roc/releases/tag/0.1.0_RC1
-roc_rc1 : System -> Config.Download
-roc_rc1 = |system| {
-    base = "https://github.com/roc-lang/roc/releases/download/0.1.0_RC1"
+# Roc 0.1.0
+# https://github.com/roc-lang/roc/releases/tag/0.1.0
+roc : System -> Config.Download
+roc = |system| {
+    base = "https://github.com/roc-lang/roc/releases/download/0.1.0"
     match system {
         "x86_64-linux" =>
-            Archive("${base}/roc-linux_x86_64-0.1.0_RC1.tar.gz", TarGz, "roc-linux_x86_64-0.1.0_RC1/roc")
+            Archive("${base}/roc-linux_x86_64-0.1.0.tar.gz", TarGz, "roc-linux_x86_64-0.1.0/roc")
         "aarch64-linux" =>
-            Archive("${base}/roc-linux_arm64-0.1.0_RC1.tar.gz", TarGz, "roc-linux_arm64-0.1.0_RC1/roc")
+            Archive("${base}/roc-linux_arm64-0.1.0.tar.gz", TarGz, "roc-linux_arm64-0.1.0/roc")
         "aarch64-darwin" =>
-            Archive("${base}/roc-macos_apple_silicon-0.1.0_RC1.tar.gz", TarGz, "roc-macos_apple_silicon-0.1.0_RC1/roc")
+            Archive("${base}/roc-macos_apple_silicon-0.1.0.tar.gz", TarGz, "roc-macos_apple_silicon-0.1.0/roc")
         "x86_64-darwin" =>
-            Archive("${base}/roc-macos_x86_64-0.1.0_RC1.tar.gz", TarGz, "roc-macos_x86_64-0.1.0_RC1/roc")
+            Archive("${base}/roc-macos_x86_64-0.1.0.tar.gz", TarGz, "roc-macos_x86_64-0.1.0/roc")
         "x86_64-windows" =>
-            Archive("${base}/roc-windows_x86_64-0.1.0_RC1.zip", Zip, "roc-windows_x86_64-0.1.0_RC1/roc.exe")
+            Archive("${base}/roc-windows_x86_64-0.1.0.zip", Zip, "roc-windows_x86_64-0.1.0/roc.exe")
         _ => Unavailable
     }
 }
@@ -30,7 +30,7 @@ config = [
     Packages("nix", From(NixPackages("github:NixOS/nixpkgs/nixos-unstable"))),
     Shell("default", [Use("dev-env")]),
     Environment("dev-env", [
-        Programs([Fetch("roc", roc_rc1)]),
+        Programs([Fetch("roc", roc)]),
         Tools([
             "nix#zig",
         ]),
@@ -38,7 +38,7 @@ config = [
     Environment(
         "ci-env",
         [
-            Programs([Fetch("roc", roc_rc1)]),
+            Programs([Fetch("roc", roc)]),
             Tools([
                 "nix#zig",
             ]),
@@ -52,7 +52,7 @@ config = [
     Environment(
         "gh-publish-env",
         [
-            Programs([Fetch("roc", roc_rc1)]),
+            Programs([Fetch("roc", roc)]),
             Tools([
                 "nix#gh",
                 "nix#zig",
